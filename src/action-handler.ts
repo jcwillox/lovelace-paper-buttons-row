@@ -290,12 +290,12 @@ class ActionHandler extends HTMLElement implements IActionHandler {
       transform: "translate(-50%, -50%) scale(1)",
     });
     this.ripple.disabled = false;
-    this.ripple.startPress?.();
+    if (typeof this.ripple.startPress === "function") this.ripple.startPress();
     this.ripple.unbounded = true;
   }
 
   private _stopAnimation() {
-    this.ripple.endPress?.();
+    if (typeof this.ripple.endPress === "function") this.ripple.endPress();
     this.ripple.disabled = true;
     Object.assign(this.style, {
       left: null,
