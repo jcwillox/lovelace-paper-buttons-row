@@ -1,4 +1,4 @@
-# Paper Buttons Row
+# Paper Buttons Row (Maintained)
 
 [![HACS Custom Repository](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mehulboricha&repository=lovelace-paper-buttons-row&category=plugin)
 [![License](https://img.shields.io/github/license/mehulboricha/lovelace-paper-buttons-row?style=for-the-badge)](https://github.com/mehulboricha/lovelace-paper-buttons-row/blob/main/LICENSE)
@@ -10,7 +10,7 @@
 ### Installing via HACS (Custom Repository)
 1. Open **HACS** in Home Assistant → click the **⋮** menu → **Custom repositories**.
 2. Add `https://github.com/mehulboricha/lovelace-paper-buttons-row` with category **Dashboard** (or **Lovelace** / **Plugin**).
-3. Search for **Paper Buttons Row**, install it, and reload your browser.
+3. Search for **Paper Buttons Row (Maintained)**, install it, and reload your browser. (If you previously installed `jcwillox/lovelace-paper-buttons-row`, remove it from HACS first so the card resource isn't duplicated.)
 
 This is a complete rewrite of the original [`button-entity-row`](https://github.com/custom-cards/button-entity-row) plugin, that is more consistent with Home Assistant's [button card](https://www.home-assistant.io/lovelace/button/), it uses **actions** including `tap_action`, `double_tap_action` and `hold_action` allowing for greater customisation of the buttons behaviour. It also retains the ability to style the button based on state, but adds the ability to style the icon, text, and ripple effect separately. There is a new option for **icon alignment** and the buttons have haptic feedback.
 

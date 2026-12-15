@@ -301,7 +301,12 @@ after(async () => {
   await vite?.close();
 });
 
-test("dist bundle exists, has valid syntax, and gzip asset matches byte-for-byte", async () => {
+test("dist bundle exists, has valid syntax, gzip matches, and hacs.json is valid", async () => {
+  const hacs = JSON.parse(fs.readFileSync(path.resolve("hacs.json"), "utf8"));
+  assert.equal(hacs.name, "Paper Buttons Row (Maintained)");
+  assert.equal(hacs.filename, "paper-buttons-row.js");
+  assert.equal(hacs.render_readme, true);
+
   const jsPath = path.resolve("dist/paper-buttons-row.js");
   const gzPath = path.resolve("dist/paper-buttons-row.js.gz");
   assert.equal(

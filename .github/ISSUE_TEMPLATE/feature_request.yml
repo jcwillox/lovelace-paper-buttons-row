@@ -7,7 +7,7 @@ body:
       value: |
         This form is for submitting feature requests.
 
-        You may want to open a [discussion](https://github.com/jcwillox/lovelace-paper-buttons-row/discussions) instead for less concrete ideas that need to be discussed further.
+        You may want to open an [issue or discussion](https://github.com/mehulboricha/lovelace-paper-buttons-row/issues) instead for less concrete ideas that need to be discussed further.
 
         Please fill out all the fields that are relevant to your feature request.
   - type: textarea

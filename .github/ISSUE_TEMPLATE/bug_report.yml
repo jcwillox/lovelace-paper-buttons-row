@@ -25,9 +25,9 @@ body:
     attributes:
       label: What version of Paper Buttons Row has the issue?
       description: >
-        Can be found in: [HACS -> Frontend -> Paper Buttons Row](https://my.home-assistant.io/redirect/hacs_repository/?owner=jcwillox&repository=lovelace-paper-buttons-row&category=plugin). The version will be displayed in first chip at the top.
+        Can be found in: [HACS -> Frontend -> Paper Buttons Row (Maintained)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mehulboricha&repository=lovelace-paper-buttons-row&category=plugin). The version will be displayed in first chip at the top.
 
-        [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jcwillox&repository=lovelace-paper-buttons-row&category=plugin)
+        [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mehulboricha&repository=lovelace-paper-buttons-row&category=plugin)
   - type: input
     id: ha_version
     attributes:

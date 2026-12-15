@@ -2,6 +2,12 @@
 
 All notable changes in this fork (`mehulboricha/lovelace-paper-buttons-row`) are documented in this file.
 
+## [v2.4.1] - 2026-12-16
+
+### Changed
+- Renamed HACS display name to **Paper Buttons Row (Maintained)** in `hacs.json` and `README.md` to distinguish from the unmaintained upstream entry while preserving `custom:paper-buttons-row` YAML compatibility.
+- Updated `info.md`, `.github/ISSUE_TEMPLATE/*`, and `validate.yaml` (`workflow_dispatch`) for fork and HACS readiness.
+
 ## [v2.4.0] - 2026-12-15 (Fork Maintenance & HA 2026.12+ Compatibility)
 
 ### Fixed
