@@ -12,6 +12,7 @@ export const DOMAINS_TOGGLE = new Set([
 ]);
 
 export const STATES_ON = new Set(["open", "unlocked", "on"]);
+export const STATES_OFF = new Set(["closed", "locked", "off"]);
 export const STATE_ON = "on";
 export const STATE_OFF = "off";
 

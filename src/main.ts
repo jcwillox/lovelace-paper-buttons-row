@@ -14,9 +14,8 @@ import { handleAction, hasAction } from "./action";
 import { actionHandler } from "./action-handler";
 import {
   DOMAINS_TOGGLE,
-  STATE_OFF,
-  STATE_ON,
   STATE_UNAVAILABLE,
+  STATES_OFF,
   STATES_ON,
   TEMPLATE_OPTIONS,
 } from "./const";
@@ -443,13 +442,15 @@ export class PaperButtonsRow extends LitElement {
     if (hex) return this._hexToRgb(hex);
 
     // from `domain`
-    if (stateObj.state === STATE_ON || stateObj.state === STATE_OFF) {
-      const active = stateObj.state === STATE_ON ? "active" : "inactive";
+    const isActive = STATES_ON.has(stateObj.state);
+    const isInactive = STATES_OFF.has(stateObj.state);
+    if (isActive || isInactive) {
+      const active = isActive ? "active" : "inactive";
 
       hex = styles.getPropertyValue(`--state-${domain}-${active}-color`);
       if (hex) return this._hexToRgb(hex);
 
-      if (stateObj.state === STATE_ON) {
+      if (isActive) {
         hex = styles.getPropertyValue("--state-active-color");
         if (hex) return this._hexToRgb(hex);
       }
