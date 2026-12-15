@@ -24,6 +24,8 @@ export function renderTemplateObject(template, hass) {
     state = state.state;
   }
 
+  if (state === undefined || state === null) return;
+
   let result = (template.prefix || "") + state + (template.postfix || "");
 
   if (template.case) {
@@ -33,7 +35,8 @@ export function renderTemplateObject(template, hass) {
   return result;
 }
 
-function handleCase(text, text_case) {
+function handleCase(text: string, text_case: string) {
+  if (!text) return text;
   switch (text_case) {
     case "upper":
       return text.toUpperCase();
@@ -41,6 +44,8 @@ function handleCase(text, text_case) {
       return text.toLowerCase();
     case "first":
       return text[0].toUpperCase() + text.slice(1);
+    default:
+      return text;
   }
 }
 

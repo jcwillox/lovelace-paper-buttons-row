@@ -59,7 +59,9 @@ const computeStateIcon = (config: ButtonConfig) => {
 const computeStateText = (config: ButtonConfig) => {
   if (config.state_text && typeof config.state === "string")
     return config.state_text[config.state.toLowerCase()] || config.state;
-  return config.state;
+  if (typeof config.state === "string" || typeof config.state === "number")
+    return config.state;
+  return "";
 };
 
 const migrateIconAlignment = (alignment: string) => {
