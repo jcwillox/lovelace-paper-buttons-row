@@ -91,4 +91,24 @@ export interface FireEventActionConfig extends BaseActionConfig {
   haptic?: HapticType;
 }
 
-export type ButtonActionConfig = ActionConfig | FireEventActionConfig;
+export interface ServiceActionConfig extends BaseActionConfig {
+  action: "call-service" | "perform-action";
+  service?: string;
+  perform_action?: string;
+  service_data?: Record<string, unknown>;
+  data?: Record<string, unknown>;
+  target?: {
+    entity_id?: string | string[];
+    device_id?: string | string[];
+    area_id?: string | string[];
+    floor_id?: string | string[];
+    label_id?: string | string[];
+  };
+  repeat?: number;
+  haptic?: HapticType;
+}
+
+export type ButtonActionConfig =
+  | Exclude<ActionConfig, { action: "call-service" }>
+  | FireEventActionConfig
+  | ServiceActionConfig;

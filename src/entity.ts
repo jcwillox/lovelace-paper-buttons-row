@@ -89,10 +89,11 @@ function computeActionTooltip(hass, state, config, isHold) {
       )}`;
       break;
     case "call-service":
+    case "perform-action":
       tooltip += `${hass.localize(
         "ui.panel.lovelace.cards.picture-elements.call_service",
         "name",
-        config.service,
+        config.service ?? config.perform_action,
       )}`;
       break;
     case "more-info":

@@ -110,19 +110,21 @@ export function handleActionConfig(
       toggleEntity(hass, config.entity);
       forwardHaptic("light");
       break;
-    case "call-service": {
-      if (!actionConfig.service) {
+    case "call-service":
+    case "perform-action": {
+      const serviceName = actionConfig.service ?? actionConfig.perform_action;
+      if (!serviceName) {
         showToast(node, {
           message: hass.localize("ui.panel.lovelace.cards.actions.no_service"),
         });
         forwardHaptic("failure");
         return;
       }
-      const [domain, service] = actionConfig.service.split(".", 2);
+      const [domain, service] = serviceName.split(".", 2);
       hass.callService(
         domain,
         service,
-        actionConfig.service_data,
+        actionConfig.service_data ?? actionConfig.data,
         actionConfig.target,
       );
       forwardHaptic("light");
