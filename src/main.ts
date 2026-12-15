@@ -20,7 +20,7 @@ import {
   STATES_ON,
   TEMPLATE_OPTIONS,
 } from "./const";
-import { computeStateName, computeTooltip } from "./entity";
+import { computeStateName, computeTooltip, entityNamesChanged } from "./entity";
 import { handleButtonPreset } from "./presets";
 import styles from "./styles.css?inline";
 import { renderTemplateObjects, subscribeTemplate } from "./template";
@@ -348,7 +348,7 @@ export class PaperButtonsRow extends LitElement {
     return config.name !== false && (config.name || config.entity)
       ? html`
         <span style="${styleMap(style)}">
-            ${config.name || computeStateName(stateObj)}
+            ${config.name || computeStateName(this.hass, stateObj)}
           </span>
       `
       : "";
@@ -530,6 +530,9 @@ export class PaperButtonsRow extends LitElement {
     if (this._entities) {
       const oldHass = changedProps.get("hass") as HomeAssistant | undefined;
       if (!oldHass) {
+        return true;
+      }
+      if (this._entities.length > 0 && entityNamesChanged(oldHass, this.hass)) {
         return true;
       }
       // only update if monitored entity changed state.
