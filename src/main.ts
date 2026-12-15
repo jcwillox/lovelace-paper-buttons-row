@@ -23,7 +23,12 @@ import {
 import { computeStateName, computeTooltip, entityNamesChanged } from "./entity";
 import { handleButtonPreset } from "./presets";
 import styles from "./styles.css?inline";
-import { renderTemplateObjects, subscribeTemplate } from "./template";
+import {
+  type JinjaSubscription,
+  renderTemplateObjects,
+  subscribeJinjaList,
+  subscribeTemplate,
+} from "./template";
 import type {
   ButtonConfig,
   ExternalButtonConfig,
@@ -84,6 +89,8 @@ export class PaperButtonsRow extends LitElement {
 
   _templates?: unknown[];
   _entities?: string[];
+  _jinjaSubscriptions?: JinjaSubscription[];
+  _unsubTemplates?: Promise<() => void>[];
 
   // convert an externally set config to the correct internal structure
   private _transformConfig(
@@ -177,39 +184,44 @@ export class PaperButtonsRow extends LitElement {
   }
 
   setConfig(config: ExternalPaperButtonRowConfig) {
-    this._config = this._transformConfig(config);
+    this._unsubscribeTemplates();
     if (!this.hass) {
       this.hass = hass() as HomeAssistant;
     }
     this._entities = [];
     this._templates = [];
+    this._jinjaSubscriptions = [];
 
-    // fix config.
-    this._config.buttons = this._config.buttons.map((row) => {
-      return row.map((config) => {
-        config = handleButtonPreset(config, this._config);
+    // Build the fully-prepared config first, then assign to `_config` once so
+    // Lit does not see an intermediate state before presets/templates are bound.
+    const transformed = this._transformConfig(config);
+    transformed.buttons = transformed.buttons.map((row) => {
+      return row.map((bConfig) => {
+        bConfig = handleButtonPreset(bConfig, transformed);
 
         // create list of entities to monitor for changes.
-        if (config.entity) {
-          this._entities?.push(config.entity);
+        if (bConfig.entity) {
+          this._entities?.push(bConfig.entity);
         }
 
         // subscribe template options
         for (const key of TEMPLATE_OPTIONS) {
-          subscribeTemplate.call(this, config, config, key);
+          subscribeTemplate.call(this, bConfig, bConfig, key);
         }
 
         // subscribe template styles
-        for (const styles of Object.values(config.styles)) {
-          if (typeof styles === "object")
+        for (const styles of Object.values(bConfig.styles)) {
+          if (styles && typeof styles === "object")
             for (const key of Object.keys(styles)) {
-              subscribeTemplate.call(this, config, styles, key);
+              subscribeTemplate.call(this, bConfig, styles, key);
             }
         }
 
-        return config;
+        return bConfig;
       });
     });
+    this._config = transformed;
+    this._subscribeJinjaTemplates();
   }
 
   render() {
@@ -541,5 +553,41 @@ export class PaperButtonsRow extends LitElement {
       );
     }
     return false;
+  }
+
+  override connectedCallback() {
+    super.connectedCallback();
+    if (
+      this._config &&
+      !this._unsubTemplates &&
+      this._jinjaSubscriptions?.length
+    ) {
+      this._subscribeJinjaTemplates();
+    }
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this._unsubscribeTemplates();
+  }
+
+  private _subscribeJinjaTemplates() {
+    if (!this._jinjaSubscriptions?.length) {
+      this._unsubTemplates = undefined;
+      return;
+    }
+    this._unsubTemplates = subscribeJinjaList(this._jinjaSubscriptions);
+  }
+
+  private _unsubscribeTemplates() {
+    if (!this._unsubTemplates) return;
+    for (const promise of this._unsubTemplates) {
+      Promise.resolve(promise)
+        .then((unsub) => {
+          if (typeof unsub === "function") unsub();
+        })
+        .catch(() => {});
+    }
+    this._unsubTemplates = undefined;
   }
 }
