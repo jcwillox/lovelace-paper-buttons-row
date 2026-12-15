@@ -9,6 +9,7 @@
     "build": "vite build",
     "build:tsc": "tsc && vite build",
     "typecheck": "tsc",
+    "test": "node --test tests/paper-buttons-row.test.mjs",
     "lint": "eslint . --cache --max-warnings=0 --ext js,cjs,mjs,jsx,ts,tsx",
     "lint:fix": "pnpm run lint --fix",
     "format": "prettier --cache --write .",
