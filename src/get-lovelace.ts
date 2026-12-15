@@ -22,13 +22,14 @@ export const getLovelace = (): HuiRootElement["lovelace"] | null => {
 
   const resolver =
     root?.querySelector("ha-drawer partial-panel-resolver") ||
-    root?.querySelector("app-drawer-layout partial-panel-resolver");
+    root?.querySelector("app-drawer-layout partial-panel-resolver") ||
+    root?.querySelector("partial-panel-resolver");
 
   const huiRoot = (resolver?.shadowRoot || resolver)
     ?.querySelector("ha-panel-lovelace")
     ?.shadowRoot?.querySelector("hui-root");
 
-  if (huiRoot) {
+  if (huiRoot?.lovelace) {
     const ll = huiRoot.lovelace;
     ll.current_view = huiRoot.___curView;
     return ll;

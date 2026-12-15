@@ -12,25 +12,22 @@ declare module "custom-card-helpers" {
   }
 }
 
-let lovelace = getLovelace();
-
 export function handleButtonPreset(
   bConfig: ButtonConfig,
   config?: PaperButtonRowConfig,
 ): ButtonConfig {
-  if (!lovelace) lovelace = getLovelace();
-  const userPresets = lovelace?.config?.paper_buttons_row?.presets || {};
   const preset = bConfig.preset || config?.preset;
-  return preset
-    ? deepmerge(
-        {
-          mushroom: presetMushroom,
-        }[preset] ||
-          userPresets[preset] ||
-          {},
-        bConfig,
-      )
-    : bConfig;
+  if (!preset) return bConfig;
+
+  const builtin = {
+    mushroom: presetMushroom,
+  }[preset];
+  if (builtin) {
+    return deepmerge(builtin, bConfig);
+  }
+
+  const userPresets = getLovelace()?.config?.paper_buttons_row?.presets || {};
+  return deepmerge(userPresets[preset] || {}, bConfig);
 }
 
 const presetMushroom: ButtonConfig = {
