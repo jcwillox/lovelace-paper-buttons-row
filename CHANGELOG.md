@@ -2,7 +2,7 @@
 
 All notable changes in this fork (`mehulboricha/lovelace-paper-buttons-row`) are documented in this file.
 
-## Unreleased (Fork Maintenance & HA 2026.12+ Compatibility)
+## [v2.4.0] - 2026-12-15 (Fork Maintenance & HA 2026.12+ Compatibility)
 
 ### Fixed
 - **Home Assistant 2026.12+ Ripple / Button Click Crash** (upstream [#245](https://github.com/jcwillox/lovelace-paper-buttons-row/issues/245), [#247](https://github.com/jcwillox/lovelace-paper-buttons-row/issues/247), [#248](https://github.com/jcwillox/lovelace-paper-buttons-row/issues/248); upstream PR [#246](https://github.com/jcwillox/lovelace-paper-buttons-row/pull/246)):

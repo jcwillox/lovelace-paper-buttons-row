@@ -2,24 +2,25 @@ name: "Release"
 
 on:
   push:
-    branches:
-      - "beta"
-      - "alpha"
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
+      tag:
+        type: string
+        description: "Release tag (e.g. v2.4.0)"
+        required: true
       draft:
         type: boolean
         description: "Draft release"
         default: false
-      release_type:
-        type: choice
-        description: "Release type"
-        default: "auto"
-        options:
-          - "auto"
-          - "patch"
-          - "minor"
-          - "major"
+      prerelease:
+        type: boolean
+        description: "Pre-release"
+        default: false
+
+permissions:
+  contents: write
 
 jobs:
   publish:
@@ -39,13 +40,27 @@ jobs:
           cache: "pnpm"
 
       - name: "Install dependencies"
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-      - name: "Release Package 📦"
-        run: pnpm dlx @jcwillox/semantic-release-config
+      - name: "Typecheck"
+        run: pnpm run typecheck
+
+      - name: "Build release assets"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SEMANTIC_RELEASE_GITHUB_DRAFT: ${{ inputs.draft }}
-          SEMANTIC_RELEASE_FORCE_RELEASE: ${{ inputs.release_type }}
-          SEMANTIC_RELEASE_GITHUB_ASSETS: "dist/*"
-          SEMANTIC_RELEASE_CMD_PREPARE: "VERSION=${nextRelease.version} pnpm build"
+          VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: pnpm run build
+
+      - name: "Run Tests"
+        run: pnpm test
+
+      - name: "Create GitHub Release"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          draft: ${{ inputs.draft || false }}
+          prerelease: ${{ inputs.prerelease || false }}
+          generate_release_notes: true
+          files: |
+            dist/paper-buttons-row.js
+            dist/paper-buttons-row.js.gz

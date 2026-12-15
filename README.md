@@ -1,9 +1,16 @@
 # Paper Buttons Row
 
-[![HACS Badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![License](https://img.shields.io/github/license/jcwillox/lovelace-paper-buttons-row?style=for-the-badge)](https://github.com/jcwillox/lovelace-paper-buttons-row/blob/main/LICENSE)
-[![Latest Release](https://img.shields.io/github/v/release/jcwillox/lovelace-paper-buttons-row?style=for-the-badge)](https://github.com/jcwillox/lovelace-paper-buttons-row/releases)
-[![GZIP Size](https://img.badgesize.io/https:/github.com/jcwillox/lovelace-paper-buttons-row/releases/latest/download/paper-buttons-row.js?style=for-the-badge&compression=gzip)](https://github.com/jcwillox/lovelace-paper-buttons-row/releases)
+[![HACS Custom Repository](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mehulboricha&repository=lovelace-paper-buttons-row&category=plugin)
+[![License](https://img.shields.io/github/license/mehulboricha/lovelace-paper-buttons-row?style=for-the-badge)](https://github.com/mehulboricha/lovelace-paper-buttons-row/blob/main/LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/mehulboricha/lovelace-paper-buttons-row?style=for-the-badge)](https://github.com/mehulboricha/lovelace-paper-buttons-row/releases)
+[![GZIP Size](https://img.badgesize.io/https:/github.com/mehulboricha/lovelace-paper-buttons-row/releases/latest/download/paper-buttons-row.js?style=for-the-badge&compression=gzip)](https://github.com/mehulboricha/lovelace-paper-buttons-row/releases)
+
+> Maintained fork of [`jcwillox/lovelace-paper-buttons-row`](https://github.com/jcwillox/lovelace-paper-buttons-row) with Home Assistant 2026.x compatibility fixes and upstream PRs/bugfixes integrated. See [CHANGELOG.md](CHANGELOG.md).
+
+### Installing via HACS (Custom Repository)
+1. Open **HACS** in Home Assistant → click the **⋮** menu → **Custom repositories**.
+2. Add `https://github.com/mehulboricha/lovelace-paper-buttons-row` with category **Dashboard** (or **Lovelace** / **Plugin**).
+3. Search for **Paper Buttons Row**, install it, and reload your browser.
 
 This is a complete rewrite of the original [`button-entity-row`](https://github.com/custom-cards/button-entity-row) plugin, that is more consistent with Home Assistant's [button card](https://www.home-assistant.io/lovelace/button/), it uses **actions** including `tap_action`, `double_tap_action` and `hold_action` allowing for greater customisation of the buttons behaviour. It also retains the ability to style the button based on state, but adds the ability to style the icon, text, and ripple effect separately. There is a new option for **icon alignment** and the buttons have haptic feedback.
 

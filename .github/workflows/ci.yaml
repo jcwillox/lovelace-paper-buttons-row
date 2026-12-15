@@ -48,3 +48,6 @@ jobs:
 
       - name: "Run Build"
         run: pnpm run build
+
+      - name: "Run Tests"
+        run: pnpm test
