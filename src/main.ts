@@ -344,15 +344,15 @@ export class PaperButtonsRow extends LitElement {
           style="${styleMap(style)}"
           alt="icon"
         />`
-      : icon || entity
+      : config.icon !== false && (icon || entity)
         ? html`
           <ha-state-icon
-          style="${styleMap(style)}"
-          .hass=${this.hass}
-          .stateObj=${entity}
-          .state=${entity}
-          .icon="${icon}"
-        />`
+            style="${styleMap(style)}"
+            .hass=${this.hass}
+            .stateObj=${entity}
+            .state=${entity}
+            .icon=${icon || undefined}
+          ></ha-state-icon>`
         : "";
   }
 
