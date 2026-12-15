@@ -77,9 +77,11 @@ class ActionHandler extends HTMLElement implements IActionHandler {
 
   private dblClickTimeout?: number;
 
-  private repeatTimeout: NodeJS.Timeout | undefined;
+  private repeatTimeout: ReturnType<typeof setInterval> | undefined;
 
   private isRepeating = false;
+
+  private _abortController?: AbortController;
 
   constructor() {
     super();
@@ -95,14 +97,21 @@ class ActionHandler extends HTMLElement implements IActionHandler {
       pointerEvents: "none",
       zIndex: "999",
       background: "var(--primary-color)",
-      display: null,
+      display: "",
       opacity: "0.2",
       borderRadius: "50%",
       transition: "transform 180ms ease-in-out",
     });
 
-    this.appendChild(this.ripple);
-    this.ripple.primary = true;
+    if (this.ripple) {
+      if (!this.ripple.isConnected) {
+        this.appendChild(this.ripple);
+      }
+      this.ripple.primary = true;
+    }
+
+    this._abortController?.abort();
+    this._abortController = new AbortController();
 
     for (const ev of [
       "touchcancel",
@@ -127,9 +136,14 @@ class ActionHandler extends HTMLElement implements IActionHandler {
             }
           }
         },
-        { passive: true },
+        { passive: true, signal: this._abortController.signal },
       );
     }
+  }
+
+  public disconnectedCallback(): void {
+    this._abortController?.abort();
+    this._abortController = undefined;
   }
 
   public bind(
@@ -185,14 +199,18 @@ class ActionHandler extends HTMLElement implements IActionHandler {
         ev.stopPropagation();
       }
       this.cancelled = false;
-      let x: number;
-      let y: number;
-      if ((ev as TouchEvent).touches) {
-        x = (ev as TouchEvent).touches[0].clientX;
-        y = (ev as TouchEvent).touches[0].clientY;
+      let x = 0;
+      let y = 0;
+      const touchEvent = ev as TouchEvent;
+      if (touchEvent.touches) {
+        const touch = touchEvent.touches[0] ?? touchEvent.changedTouches?.[0];
+        if (touch) {
+          x = touch.clientX;
+          y = touch.clientY;
+        }
       } else {
-        x = (ev as MouseEvent).clientX;
-        y = (ev as MouseEvent).clientY;
+        x = (ev as MouseEvent).clientX ?? 0;
+        y = (ev as MouseEvent).clientY ?? 0;
       }
 
       if (options.hasHold) {
@@ -225,7 +243,6 @@ class ActionHandler extends HTMLElement implements IActionHandler {
         }
         return;
       }
-      const target = ev.target as HTMLElement;
       // Prevent mouse event if touch event
       if (ev.cancelable) {
         ev.preventDefault();
@@ -241,24 +258,27 @@ class ActionHandler extends HTMLElement implements IActionHandler {
       }
       if (options.hasHold && this.held) {
         if (!options.repeat) {
-          fireEvent(target, "action", { action: "hold" });
+          fireEvent(element, "action", { action: "hold" });
         }
       } else if (options.hasDoubleClick) {
         if (
           (ev.type === "click" && (ev as MouseEvent).detail < 2) ||
           !this.dblClickTimeout
         ) {
+          if (this.dblClickTimeout) {
+            clearTimeout(this.dblClickTimeout);
+          }
           this.dblClickTimeout = window.setTimeout(() => {
             this.dblClickTimeout = undefined;
-            fireEvent(target, "action", { action: "tap" });
+            fireEvent(element, "action", { action: "tap" });
           }, 250);
         } else {
           clearTimeout(this.dblClickTimeout);
           this.dblClickTimeout = undefined;
-          fireEvent(target, "action", { action: "double_tap" });
+          fireEvent(element, "action", { action: "double_tap" });
         }
       } else {
-        fireEvent(target, "action", { action: "tap" });
+        fireEvent(element, "action", { action: "tap" });
       }
     };
 
@@ -289,23 +309,33 @@ class ActionHandler extends HTMLElement implements IActionHandler {
       top: `${y}px`,
       transform: "translate(-50%, -50%) scale(1)",
     });
-    this.ripple.disabled = false;
-    if (typeof this.ripple.startPress === "function") this.ripple.startPress();
-    this.ripple.unbounded = true;
+    if (this.ripple) {
+      this.ripple.disabled = false;
+      if (typeof this.ripple.startPress === "function") {
+        this.ripple.startPress();
+      }
+      this.ripple.unbounded = true;
+    }
   }
 
   private _stopAnimation() {
-    if (typeof this.ripple.endPress === "function") this.ripple.endPress();
-    this.ripple.disabled = true;
+    if (this.ripple) {
+      if (typeof this.ripple.endPress === "function") {
+        this.ripple.endPress();
+      }
+      this.ripple.disabled = true;
+    }
     Object.assign(this.style, {
-      left: null,
-      top: null,
+      left: "",
+      top: "",
       transform: "translate(-50%, -50%) scale(0)",
     });
   }
 }
 
-customElements.define("paper-buttons-row-action-handler", ActionHandler);
+if (!customElements.get("paper-buttons-row-action-handler")) {
+  customElements.define("paper-buttons-row-action-handler", ActionHandler);
+}
 
 const getActionHandler = (): ActionHandler => {
   const body = document.body;
