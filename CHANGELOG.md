@@ -2,6 +2,13 @@
 
 All notable changes in this fork (`mehulboricha/lovelace-paper-buttons-row`) are documented in this file.
 
+## [v2.4.2] - 2026-12-31
+
+### Security & CI
+- Integrated Dependabot PR #1 (`vite` `6.4.4` → `6.4.6`), updated `lint-staged` to `17.7.1`, and added `pnpm.overrides` for `rollup` and `yaml` to resolve all `pnpm audit` vulnerabilities (`0` known vulnerabilities).
+- Added least-privilege `permissions` blocks to `ci.yaml` and `validate.yaml`, a `pnpm audit --audit-level=high` CI check, and a `CodeQL` security scanning workflow (`codeql.yml`).
+- Updated `release.yaml` to automatically delete older GitHub Releases after publishing a new release, keeping only the latest release.
+
 ## [v2.4.1] - 2026-12-16
 
 ### Changed

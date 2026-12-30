@@ -64,3 +64,26 @@ jobs:
           files: |
             dist/paper-buttons-row.js
             dist/paper-buttons-row.js.gz
+
+      - name: "Delete older releases"
+        if: ${{ !inputs.draft && !inputs.prerelease }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const currentTag =
+              context.eventName === "workflow_dispatch"
+                ? "${{ inputs.tag }}"
+                : context.ref.replace("refs/tags/", "");
+            const releases = await github.paginate(
+              github.rest.repos.listReleases,
+              { owner: context.repo.owner, repo: context.repo.repo, per_page: 100 },
+            );
+            for (const release of releases) {
+              if (release.tag_name === currentTag) continue;
+              core.info(`Deleting old release ${release.tag_name} (id=${release.id})`);
+              await github.rest.repos.deleteRelease({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                release_id: release.id,
+              });
+            }
